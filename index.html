@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escala de Acompanhantes</title>
+<meta name="claude:search" content="Escala de acompanhantes organizada por dia e por horário, com duas listas: quem fica no hospital e quem fica em casa com a bebê. Destaca quem está de plantão no momento. Página responsiva, pensada para consulta rápida no celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plano: cartões claros sobre fundo verde-acinzentado; verde-azulado para Jadina (hospital), azul-violeta para Celine (casa), âmbar para o que falta definir. */
+:root{
+  --bg:#f1f5f4; --surface:#ffffff; --ink:#14292c; --muted:#556b6e; --line:#d8e2e0;
+  --jad:#17776b; --jad-soft:#dcf0ec;
+  --cel:#4558b8; --cel-soft:#e5e8f8;
+  --warn:#935306; --warn-soft:#fbecd2;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a1c; --surface:#152528; --ink:#e7f1ef; --muted:#9fb4b1; --line:#27393c;
+    --jad:#62d0be; --jad-soft:#12393a;
+    --cel:#a5b2f6; --cel-soft:#222a52;
+    --warn:#f1bb6b; --warn-soft:#3a2c12;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a1c; --surface:#152528; --ink:#e7f1ef; --muted:#9fb4b1; --line:#27393c;
+  --jad:#62d0be; --jad-soft:#12393a;
+  --cel:#a5b2f6; --cel-soft:#222a52;
+  --warn:#f1bb6b; --warn-soft:#3a2c12;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.5}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--jad);outline-offset:2px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+<style>
+.top{padding:28px 0 8px}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--jad)}
+.top h1{font-size:clamp(2rem,8vw,3.4rem);margin-top:8px;letter-spacing:-.02em}
+.top .lead{margin-top:10px;color:var(--muted);max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:20px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact dt{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.fact dd{margin:4px 0 0;font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums}
+</style>
+<div class="wrap top">
+  <p class="eyebrow">Cirurgia de Jadina Veras</p>
+  <h1>Escala de acompanhantes</h1>
+  <p class="lead">Quem fica com a Jadina no hospital e quem fica com a Celine em casa, de quarta a sexta-feira.</p>
+  <dl class="facts">
+    <div class="fact"><dt>Cirurgia</dt><dd>Quarta-feira, 09/12, às 08h</dd></div>
+    <div class="fact"><dt>Troca de acompanhantes</dt><dd>07h às 09h e 18h às 20h</dd></div>
+    <div class="fact"><dt>Alta prevista</dt><dd>Sexta-feira, 11/12, de manhã</dd></div>
+  </dl>
+  <p class="pend" id="pend" role="status" hidden></p>
+</div>
+</header>
+
+<main>
+<section aria-labelledby="agora-t">
+<style>
+.now{padding:20px 0 6px}
+.now h2{font-size:1.25rem;margin-bottom:10px}
+.now-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.now-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:5px solid var(--jad)}
+.now-card.cel{border-top-color:var(--cel)}
+.now-card .who{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--jad)}
+.now-card.cel .who{color:var(--cel)}
+.now-card .name{font-family:var(--display);font-weight:700;font-size:1.7rem;margin-top:6px;line-height:1.15}
+.now-card .detail{color:var(--muted);margin-top:4px;font-size:.95rem}
+.now-card .name.tbd{color:var(--warn)}
+.now-card .swap{display:inline-block;margin-top:8px;background:var(--warn-soft);color:var(--warn);font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+</style>
+<div class="wrap now">
+  <h2 id="agora-t">Agora</h2>
+  <div class="now-grid">
+    <div class="now-card" aria-live="polite">
+      <p class="who">Jadina, no hospital</p>
+      <p class="name" id="now-jad">Veja a escala abaixo</p>
+      <p class="detail" id="now-jad-d"></p>
+    </div>
+    <div class="now-card cel" aria-live="polite">
+      <p class="who">Celine, em casa</p>
+      <p class="name" id="now-cel">Veja a escala abaixo</p>
+      <p class="detail" id="now-cel-d"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<nav aria-label="Dias da escala">
+<style>
+.daynav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:18px}
+.daynav .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+.daynav a{flex:0 0 auto;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums;min-height:40px;display:inline-flex;align-items:center}
+.daynav a:hover{border-color:var(--jad)}
+</style>
+<div class="daynav"><div class="wrap">
+  <a href="#qua">Quarta 09/12</a>
+  <a href="#qui">Quinta 10/12</a>
+  <a href="#sex">Sexta 11/12</a>
+</div></div>
+</nav>
+
+<style>
+.day{padding:26px 0 4px}
+.day-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px}
+.day-h h2{font-size:1.7rem}
+.day-h .date{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:none;background:var(--jad);color:var(--surface);font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.day.is-today .badge{display:inline-block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card>h3{font-size:1rem;padding:12px 14px;border-left:5px solid var(--jad);background:var(--jad-soft);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card>h3 span{font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--muted)}
+.card.cel>h3{border-left-color:var(--cel);background:var(--cel-soft)}
+.row{display:grid;grid-template-columns:minmax(6.4rem,7.6rem) 1fr auto;gap:4px 12px;align-items:center;padding:13px 14px;border-top:1px solid var(--line)}
+.row .time{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted)}
+.row .time small{display:block;font-weight:400;font-size:.78rem}
+.row .name{font-weight:600;font-size:1.08rem;overflow-wrap:anywhere}
+.row .name small{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
+.row .name.tbd{color:var(--warn)}
+.row .tag{display:none;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--jad);color:var(--surface);border-radius:999px;padding:3px 9px}
+.card.cel .row .tag{background:var(--cel)}
+.row.is-now{background:var(--jad-soft)}
+.card.cel .row.is-now{background:var(--cel-soft)}
+.row.is-now .tag{display:inline-block}
+.row.is-past{opacity:.55}
+.row.is-past .tag{display:none}
+.pend{margin-top:16px;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);border-radius:14px;padding:10px 14px;font-weight:600;font-size:.95rem}
+.pend[hidden]{display:none}
+@media (max-width:420px){
+  .row{grid-template-columns:5.6rem 1fr auto;gap:4px 10px;padding:12px}
+}
+</style>
+
+<section class="day" id="qua" data-day="2026-12-09" aria-labelledby="qua-t">
+<div class="wrap">
+  <div class="day-h"><h2 id="qua-t">Quarta-feira</h2><span class="date">09/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Jadina <span>hospital</span></h3>
+      <div class="row" data-start="2026-12-09T08:00:00-03:00" data-end="2026-12-09T20:00:00-03:00" data-name="Tiago">
+        <span class="time">08h às 20h</span>
+        <span class="name">Tiago<small>Cirurgia às 08h</small></span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-start="2026-12-09T20:00:00-03:00" data-end="2026-12-10T09:00:00-03:00" data-name="Jaqueline">
+        <span class="time">20h às 09h<small>até quinta</small></span>
+        <span class="name">Jaqueline</span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+    <div class="card cel">
+      <h3>Celine <span>em casa</span></h3>
+      <div class="row" data-cday="2026-12-09" data-per="m" data-name="Mannu">
+        <span class="time">Manhã</span>
+        <span class="name">Mannu</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-09" data-per="t" data-name="Monica, Mocinha e Samuel">
+        <span class="time">Tarde</span>
+        <span class="name">Monica<small>com Mocinha e Samuel</small></span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-09" data-per="n" data-name="Tiago">
+        <span class="time">Noite</span>
+        <span class="name">Tiago</span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="day" id="qui" data-day="2026-12-10" aria-labelledby="qui-t">
+<div class="wrap">
+  <div class="day-h"><h2 id="qui-t">Quinta-feira</h2><span class="date">10/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Jadina <span>hospital</span></h3>
+      <div class="row" data-start="2026-12-10T08:00:00-03:00" data-end="2026-12-10T19:00:00-03:00" data-name="Thayanne">
+        <span class="time">08h às 19h</span>
+        <span class="name">Thayanne<small>Troca com Jaqueline entre 07h e 09h</small></span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-start="2026-12-10T19:00:00-03:00" data-end="2026-12-11T08:00:00-03:00" data-name="Vanilza" data-open="1">
+        <span class="time">19h às 08h<small>até sexta</small></span>
+        <span class="name">Vanilza<small>Continua na sexta até a alta</small></span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+    <div class="card cel">
+      <h3>Celine <span>em casa</span></h3>
+      <div class="row" data-cday="2026-12-10" data-per="m" data-name="Tiago">
+        <span class="time">Manhã</span>
+        <span class="name">Tiago</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-10" data-per="t" data-name="Gabi">
+        <span class="time">Tarde</span>
+        <span class="name">Gabi</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-10" data-per="n" data-name="Tiago">
+        <span class="time">Noite</span>
+        <span class="name">Tiago</span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="day" id="sex" data-day="2026-12-11" aria-labelledby="sex-t">
+<div class="wrap">
+  <div class="day-h"><h2 id="sex-t">Sexta-feira</h2><span class="date">11/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Jadina <span>hospital</span></h3>
+      <div class="row" data-start="2026-12-11T08:00:00-03:00" data-end="2026-12-11T12:00:00-03:00" data-name="Vanilza" data-open="1">
+        <span class="time">Manhã</span>
+        <span class="name">Vanilza<small>Até a alta, prevista pela manhã</small></span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+    <div class="card cel">
+      <h3>Celine <span>em casa</span></h3>
+      <div class="row" data-cday="2026-12-11" data-per="m" data-name="Tiago">
+        <span class="time">Manhã</span>
+        <span class="name">Tiago</span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<style>
+footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
+</style>
+<div class="wrap"><p>Atualizado em 09/12/2026. Horário de Brasília.</p></div>
+</footer>
+
+<script>
+(function(){
+  var TZ='America/Fortaleza';
+  var WD=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var PER={m:'Manhã',t:'Tarde',n:'Noite'};
+  var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+  function parts(d){var o={};fmt.formatToParts(d).forEach(function(p){o[p.type]=p.value});return{ymd:o.year+'-'+o.month+'-'+o.day,h:+o.hour}}
+  function utc(ymd){var a=ymd.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2])}
+  function shift(ymd,n){var d=new Date(utc(ymd)+n*864e5);return d.toISOString().slice(0,10)}
+  function two(n){return (n<10?'0':'')+n}
+  function endWord(end,todayYmd){
+    var e=parts(end),diff=Math.round((utc(e.ymd)-utc(todayYmd))/864e5);
+    var w=diff===0?'hoje':diff===1?'amanhã':WD[new Date(utc(e.ymd)).getUTCDay()];
+    return two(e.h)+'h de '+w;
+  }
+  function render(){
+    var now=new Date(),p=parts(now);
+    document.querySelectorAll('.day').forEach(function(s){s.classList.toggle('is-today',s.getAttribute('data-day')===p.ymd)});
+
+    // Jadina
+    var jr=[].slice.call(document.querySelectorAll('.row[data-start]'));
+    var act=jr.filter(function(r){return new Date(r.dataset.start)<=now&&now<new Date(r.dataset.end)});
+    jr.forEach(function(r){r.classList.toggle('is-now',act.indexOf(r)>-1);r.classList.toggle('is-past',new Date(r.dataset.end)<=now)});
+    var jn=document.getElementById('now-jad'),jd=document.getElementById('now-jad-d');
+    var first=new Date(jr[0].dataset.start),last=new Date('2026-12-11T12:00:00-03:00');
+    jn.classList.remove('tbd');
+    if(act.length){
+      var real=act.filter(function(r){return r.dataset.name!=='A definir'});
+      if(real.length){
+        jn.textContent=real.map(function(r){return r.dataset.name}).join(' e ');
+        jd.textContent=real.length>1?'Troca de acompanhantes em andamento.':real[0].dataset.open?'Até a alta, prevista para sexta pela manhã.':'Até '+endWord(new Date(real[0].dataset.end),p.ymd)+'.';
+      }else{
+        jn.textContent='A definir';jn.classList.add('tbd');jd.textContent='Alta prevista pela manhã.';
+      }
+    }else if(now<first){
+      jn.textContent='Escala começa quarta, 08h';jd.textContent='Cirurgia marcada para quarta-feira, 09/12, às 08h.';
+    }else if(now>=last){
+      jn.textContent='Escala encerrada';jd.textContent='';
+    }else{jn.textContent='Veja a escala abaixo';jd.textContent=''}
+
+    // Celine
+    var h=p.h,day=p.ymd,per=h<12?'m':h<18?'t':'n';
+    if(h<6){day=shift(day,-1);per='n'}
+    var cr=[].slice.call(document.querySelectorAll('.row[data-cday]'));
+    var cm=cr.filter(function(r){return r.dataset.cday===day&&r.dataset.per===per});
+    var ORD={m:0,t:1,n:2},cur=day+ORD[per];
+    cr.forEach(function(r){r.classList.toggle('is-now',cm.indexOf(r)>-1);r.classList.toggle('is-past',r.dataset.cday+ORD[r.dataset.per]<cur)});
+    var pend=[];
+    cr.forEach(function(r){
+      if(r.dataset.name==='A definir'&&!r.classList.contains('is-past'))
+        pend.push('Celine, '+PER[r.dataset.per].toLowerCase()+' de '+WD[new Date(utc(r.dataset.cday)).getUTCDay()]);
+    });
+    jr.forEach(function(r){
+      if(r.dataset.name==='A definir'&&!r.classList.contains('is-past'))pend.push('Jadina, '+r.querySelector('.time').firstChild.textContent.trim());
+    });
+    var pe=document.getElementById('pend');
+    if(pend.length){pe.hidden=false;pe.textContent='Ainda falta definir: '+pend.join('; ')+'.'}else{pe.hidden=true;pe.textContent=''}
+    var cn=document.getElementById('now-cel'),cd=document.getElementById('now-cel-d');
+    cn.classList.remove('tbd');
+    var inRange=day>='2026-12-09'&&day<='2026-12-11';
+    if(cm.length){
+      cn.textContent=cm[0].dataset.name;
+      if(cm[0].dataset.name==='A definir')cn.classList.add('tbd');
+      cd.textContent=PER[per]+' de '+WD[new Date(utc(day)).getUTCDay()]+'.';
+    }else if(inRange){
+      cn.textContent='Sem escala definida';cd.textContent=PER[per]+' de '+WD[new Date(utc(day)).getUTCDay()]+'.';
+    }else if(day<'2026-12-09'){
+      cn.textContent='Escala começa quarta';cd.textContent='Manhã de quarta-feira, 09/12.';
+    }else{cn.textContent='Escala encerrada';cd.textContent=''}
+  }
+  render();
+  setInterval(render,60000);
+})();
+</script>
+</body>
+</html>
