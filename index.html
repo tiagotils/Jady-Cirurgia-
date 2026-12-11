@@ -63,7 +63,7 @@ a{color:inherit}
 <div class="wrap top">
   <p class="eyebrow">Cirurgia de Jadina Veras</p>
   <h1>Escala de acompanhantes</h1>
-  <p class="lead">Quem fica com a Jadina na UTI e quem fica com a Celine em casa, de quarta a sexta-feira.</p>
+  <p class="lead">Quem fica com a Jadina na UTI e quem fica com a Celine em casa, de quarta a sábado.</p>
   <dl class="facts">
     <div class="fact"><dt>Cirurgia</dt><dd>Quarta-feira, 09/12, às 08h</dd></div>
     <div class="fact"><dt>Acompanhante na UTI</dt><dd>08h às 17h, todos os dias</dd></div>
@@ -169,6 +169,7 @@ a{color:inherit}
   <a href="#qua">Quarta 09/12</a>
   <a href="#qui">Quinta 10/12</a>
   <a href="#sex">Sexta 11/12</a>
+  <a href="#sab">Sábado 12/12</a>
 </div></div>
 </nav>
 
@@ -283,6 +284,11 @@ a{color:inherit}
         <span class="name">Vanilza<small>Se a Jadina continuar na UTI</small></span>
         <span class="tag">Agora</span>
       </div>
+      <div class="row" data-start="2026-12-11T17:00:00-03:00" data-end="2026-12-12T08:00:00-03:00" data-name="Jaqueline">
+        <span class="time">Noite<small>até sábado</small></span>
+        <span class="name">Jaqueline<small>Se a Jadina sair da UTI hoje</small></span>
+        <span class="tag">Agora</span>
+      </div>
     </div>
     <div class="card cel">
       <h3>Celine <span>em casa</span></h3>
@@ -296,6 +302,50 @@ a{color:inherit}
         <span class="name">Socorro Fontenele</span>
         <span class="tag">Agora</span>
       </div>
+      <div class="row" data-cday="2026-12-11" data-per="n" data-name="A definir">
+        <span class="time">Noite</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="day" id="sab" data-day="2026-12-12" aria-labelledby="sab-t">
+<div class="wrap">
+  <div class="day-h"><h2 id="sab-t">Sábado</h2><span class="date">12/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Jadina <span>UTI ou leito</span></h3>
+      <div class="row" data-start="2026-12-12T08:00:00-03:00" data-end="2026-12-12T17:00:00-03:00" data-name="Laiane">
+        <span class="time">08h às 17h</span>
+        <span class="name">Laiane<small>UTI ou leito, conforme a Jadina estiver</small></span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-start="2026-12-12T17:00:00-03:00" data-end="2026-12-13T08:00:00-03:00" data-name="A definir">
+        <span class="time">Noite<small>até domingo</small></span>
+        <span class="name tbd">A definir<small>Se a Jadina estiver no leito</small></span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+    <div class="card cel">
+      <h3>Celine <span>em casa</span></h3>
+      <div class="row" data-cday="2026-12-12" data-per="m" data-name="A definir">
+        <span class="time">Manhã</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-12" data-per="t" data-name="Rosilda">
+        <span class="time">Tarde</span>
+        <span class="name">Rosilda</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-12" data-per="n" data-name="A definir">
+        <span class="time">Noite</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
     </div>
   </div>
 </div>
@@ -306,7 +356,7 @@ a{color:inherit}
 <style>
 footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
 </style>
-<div class="wrap"><p>Atualizado em 09/12/2026 (Jadina na UTI). Horário de Brasília.</p></div>
+<div class="wrap"><p>Atualizado em 11/12/2026. Horário de Brasília.</p></div>
 </footer>
 
 <script>
@@ -341,7 +391,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
         jn.textContent=real.map(function(r){return r.dataset.name}).join(' e ');
         jd.textContent=real.length>1?'Troca de acompanhantes em andamento.':'Até '+endWord(new Date(real[0].dataset.end),p.ymd)+'.';
       }else{
-        jn.textContent='A definir';jn.classList.add('tbd');jd.textContent='Acompanhante na UTI, das 08h às 17h.';
+        jn.textContent='A definir';jn.classList.add('tbd');jd.textContent='Nenhum acompanhante definido ainda.';
       }
     }else if(now<first){
       jn.textContent='Escala começa quarta, 08h';jd.textContent='Cirurgia marcada para quarta-feira, 09/12, às 08h.';
@@ -362,13 +412,13 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
         pend.push('Celine, '+PER[r.dataset.per].toLowerCase()+' de '+WD[new Date(utc(r.dataset.cday)).getUTCDay()]);
     });
     jr.forEach(function(r){
-      if(r.dataset.name==='A definir'&&!r.classList.contains('is-past'))pend.push('Jadina na UTI, '+r.querySelector('.time').firstChild.textContent.trim()+' de '+WD[new Date(utc(parts(new Date(r.dataset.start)).ymd)).getUTCDay()]);
+      if(r.dataset.name==='A definir'&&!r.classList.contains('is-past'))pend.push('Jadina, '+r.querySelector('.time').firstChild.textContent.trim().toLowerCase()+' de '+WD[new Date(utc(parts(new Date(r.dataset.start)).ymd)).getUTCDay()]);
     });
     var pe=document.getElementById('pend');
     if(pend.length){pe.hidden=false;pe.textContent='Ainda falta definir: '+pend.join('; ')+'.'}else{pe.hidden=true;pe.textContent=''}
     var cn=document.getElementById('now-cel'),cd=document.getElementById('now-cel-d');
     cn.classList.remove('tbd');
-    var inRange=day>='2026-12-09'&&day<='2026-12-11';
+    var inRange=day>='2026-12-09'&&day<='2026-12-12';
     if(cm.length){
       cn.textContent=cm[0].dataset.name;
       if(cm[0].dataset.name==='A definir')cn.classList.add('tbd');
