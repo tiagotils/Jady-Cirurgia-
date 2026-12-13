@@ -358,17 +358,27 @@ a{color:inherit}
         <span class="name">Tiago</span>
         <span class="tag">Agora</span>
       </div>
+      <div class="row" data-start="2026-12-13T17:00:00-03:00" data-end="2026-12-14T08:00:00-03:00" data-name="Patrícia">
+        <span class="time">Noite<small>até segunda</small></span>
+        <span class="name">Patrícia<small>Fica para dormir na UTI</small></span>
+        <span class="tag">Agora</span>
+      </div>
     </div>
     <div class="card cel">
       <h3>Celine <span>em casa</span></h3>
-      <div class="row" data-cday="2026-12-13" data-per="m" data-name="Jeane">
-        <span class="time">Manhã</span>
-        <span class="name">Jeane</span>
+      <div class="row" data-cday="2026-12-13" data-cstart="2026-12-13T07:00:00-03:00" data-cend="2026-12-13T10:00:00-03:00" data-name="Tiago">
+        <span class="time">07h às 10h</span>
+        <span class="name">Tiago</span>
         <span class="tag">Agora</span>
       </div>
-      <div class="row" data-cday="2026-12-13" data-per="t" data-name="Jeane">
-        <span class="time">Tarde</span>
-        <span class="name">Jeane</span>
+      <div class="row" data-cday="2026-12-13" data-cstart="2026-12-13T10:00:00-03:00" data-cend="2026-12-13T11:00:00-03:00" data-name="A definir">
+        <span class="time">10h às 11h</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-13" data-cstart="2026-12-13T11:00:00-03:00" data-cend="2026-12-13T18:00:00-03:00" data-name="Jeane e Patrícia">
+        <span class="time">11h às 18h</span>
+        <span class="name">Jeane<small>com Patrícia</small></span>
         <span class="tag">Agora</span>
       </div>
       <div class="row" data-cday="2026-12-13" data-per="n" data-name="Tiago e Samuel">
@@ -433,13 +443,13 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
     var h=p.h,day=p.ymd,per=h<12?'m':h<18?'t':'n';
     if(h<6){day=shift(day,-1);per='n'}
     var cr=[].slice.call(document.querySelectorAll('.row[data-cday]'));
-    var cm=cr.filter(function(r){return r.dataset.cday===day&&r.dataset.per===per});
+    var cm=cr.filter(function(r){return r.dataset.cstart?(new Date(r.dataset.cstart)<=now&&now<new Date(r.dataset.cend)):(r.dataset.cday===day&&r.dataset.per===per)});
     var ORD={m:0,t:1,n:2},cur=day+ORD[per];
-    cr.forEach(function(r){r.classList.toggle('is-now',cm.indexOf(r)>-1);r.classList.toggle('is-past',r.dataset.cday+ORD[r.dataset.per]<cur)});
+    cr.forEach(function(r){r.classList.toggle('is-now',cm.indexOf(r)>-1);r.classList.toggle('is-past',r.dataset.cstart?new Date(r.dataset.cend)<=now:r.dataset.cday+ORD[r.dataset.per]<cur)});
     var pend=[];
     cr.forEach(function(r){
       if(r.dataset.name==='A definir'&&!r.classList.contains('is-past'))
-        pend.push('Celine, '+PER[r.dataset.per].toLowerCase()+' de '+WD[new Date(utc(r.dataset.cday)).getUTCDay()]);
+        pend.push('Celine, '+(r.dataset.cstart?r.querySelector('.time').textContent.trim().toLowerCase():PER[r.dataset.per].toLowerCase())+' de '+WD[new Date(utc(r.dataset.cday)).getUTCDay()]);
     });
     jr.forEach(function(r){
       if(r.dataset.name==='A definir'&&!r.classList.contains('is-past'))pend.push('Jadina, '+r.querySelector('.time').firstChild.textContent.trim().toLowerCase()+' de '+WD[new Date(utc(parts(new Date(r.dataset.start)).ymd)).getUTCDay()]);
@@ -450,9 +460,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
     cn.classList.remove('tbd');
     var inRange=day>='2026-12-09'&&day<='2026-12-13';
     if(cm.length){
-      cn.textContent=cm[0].dataset.name;
+      cn.textContent=cm.map(function(r){return r.dataset.name}).join(' e ');
       if(cm[0].dataset.name==='A definir')cn.classList.add('tbd');
-      cd.textContent=PER[per]+' de '+WD[new Date(utc(day)).getUTCDay()]+'.';
+      cd.textContent=(cm[0].dataset.cstart?cm[0].querySelector('.time').textContent.trim():PER[per])+' de '+WD[new Date(utc(day)).getUTCDay()]+'.';
     }else if(inRange){
       cn.textContent='Sem escala definida';cd.textContent=PER[per]+' de '+WD[new Date(utc(day)).getUTCDay()]+'.';
     }else if(day<'2026-12-09'){
