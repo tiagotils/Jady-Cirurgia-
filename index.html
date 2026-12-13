@@ -63,7 +63,7 @@ a{color:inherit}
 <div class="wrap top">
   <p class="eyebrow">Cirurgia de Jadina Veras</p>
   <h1>Escala de acompanhantes</h1>
-  <p class="lead">Quem fica com a Jadina na UTI e quem fica com a Celine em casa, de quarta a segunda-feira.</p>
+  <p class="lead">Quem fica com a Jadina na UTI e quem fica com a Celine em casa, de quarta a terça-feira.</p>
   <dl class="facts">
     <div class="fact"><dt>Cirurgia</dt><dd>Quarta-feira, 09/12, às 08h</dd></div>
     <div class="fact"><dt>Acompanhante na UTI</dt><dd>08h às 17h, todos os dias</dd></div>
@@ -172,6 +172,7 @@ a{color:inherit}
   <a href="#sab">Sábado 12/12</a>
   <a href="#dom">Domingo 13/12</a>
   <a href="#seg">Segunda 14/12</a>
+  <a href="#ter">Terça 15/12</a>
 </div></div>
 </nav>
 
@@ -398,6 +399,11 @@ a{color:inherit}
         <span class="name">Tiago</span>
         <span class="tag">Agora</span>
       </div>
+      <div class="row" data-start="2026-12-14T17:00:00-03:00" data-end="2026-12-15T08:00:00-03:00" data-name="Jaqueline">
+        <span class="time">Noite<small>até terça</small></span>
+        <span class="name">Jaqueline<small>Fica para dormir na UTI</small></span>
+        <span class="tag">Agora</span>
+      </div>
     </div>
     <div class="card cel">
       <h3>Celine <span>em casa</span></h3>
@@ -420,13 +426,52 @@ a{color:inherit}
   </div>
 </div>
 </section>
+
+<section class="day" id="ter" data-day="2026-12-15" aria-labelledby="ter-t">
+<div class="wrap">
+  <div class="day-h"><h2 id="ter-t">Terça-feira</h2><span class="date">15/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Jadina <span>UTI</span></h3>
+      <div class="row" data-start="2026-12-15T08:00:00-03:00" data-end="2026-12-15T17:00:00-03:00" data-name="A definir">
+        <span class="time">08h às 17h</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-start="2026-12-15T17:00:00-03:00" data-end="2026-12-16T08:00:00-03:00" data-name="Tayane">
+        <span class="time">Noite<small>até quarta</small></span>
+        <span class="name">Tayane<small>Fica para dormir na UTI</small></span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+    <div class="card cel">
+      <h3>Celine <span>em casa</span></h3>
+      <div class="row" data-cday="2026-12-15" data-per="m" data-name="A definir">
+        <span class="time">Manhã</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-15" data-per="t" data-name="A definir">
+        <span class="time">Tarde</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-15" data-per="n" data-name="Tiago e Samuel">
+        <span class="time">Noite</span>
+        <span class="name">Tiago<small>com Samuel</small></span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
 </main>
 
 <footer>
 <style>
 footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
 </style>
-<div class="wrap"><p>Atualizado em 11/12/2026. Horário de Brasília.</p></div>
+<div class="wrap"><p>Atualizado em 13/12/2026. Horário de Brasília.</p></div>
 </footer>
 
 <script>
@@ -488,7 +533,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
     if(pend.length){pe.hidden=false;pe.textContent='Ainda falta definir: '+pend.join('; ')+'.'}else{pe.hidden=true;pe.textContent=''}
     var cn=document.getElementById('now-cel'),cd=document.getElementById('now-cel-d');
     cn.classList.remove('tbd');
-    var inRange=day>='2026-12-09'&&day<='2026-12-14';
+    var inRange=day>='2026-12-09'&&day<='2026-12-15';
     if(cm.length){
       cn.textContent=cm.map(function(r){return r.dataset.name}).join(' e ');
       if(cm[0].dataset.name==='A definir')cn.classList.add('tbd');
