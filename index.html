@@ -63,7 +63,7 @@ a{color:inherit}
 <div class="wrap top">
   <p class="eyebrow">Cirurgia de Jadina Veras</p>
   <h1>Escala de acompanhantes</h1>
-  <p class="lead">Quem fica com a Jadina na UTI e quem fica com a Celine em casa, de quarta a domingo.</p>
+  <p class="lead">Quem fica com a Jadina na UTI e quem fica com a Celine em casa, de quarta a segunda-feira.</p>
   <dl class="facts">
     <div class="fact"><dt>Cirurgia</dt><dd>Quarta-feira, 09/12, às 08h</dd></div>
     <div class="fact"><dt>Acompanhante na UTI</dt><dd>08h às 17h, todos os dias</dd></div>
@@ -171,6 +171,7 @@ a{color:inherit}
   <a href="#sex">Sexta 11/12</a>
   <a href="#sab">Sábado 12/12</a>
   <a href="#dom">Domingo 13/12</a>
+  <a href="#seg">Segunda 14/12</a>
 </div></div>
 </nav>
 
@@ -385,6 +386,40 @@ a{color:inherit}
   </div>
 </div>
 </section>
+
+<section class="day" id="seg" data-day="2026-12-14" aria-labelledby="seg-t">
+<div class="wrap">
+  <div class="day-h"><h2 id="seg-t">Segunda-feira</h2><span class="date">14/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Jadina <span>UTI</span></h3>
+      <div class="row" data-start="2026-12-14T08:00:00-03:00" data-end="2026-12-14T17:00:00-03:00" data-name="Tiago">
+        <span class="time">08h às 17h</span>
+        <span class="name">Tiago</span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+    <div class="card cel">
+      <h3>Celine <span>em casa</span></h3>
+      <div class="row" data-cday="2026-12-14" data-per="m" data-name="A definir">
+        <span class="time">Manhã</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-14" data-per="t" data-name="A definir">
+        <span class="time">Tarde</span>
+        <span class="name tbd">A definir</span>
+        <span class="tag">Agora</span>
+      </div>
+      <div class="row" data-cday="2026-12-14" data-per="n" data-name="Tiago e Samuel">
+        <span class="time">Noite</span>
+        <span class="name">Tiago<small>com Samuel</small></span>
+        <span class="tag">Agora</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
 </main>
 
 <footer>
@@ -453,7 +488,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem}
     if(pend.length){pe.hidden=false;pe.textContent='Ainda falta definir: '+pend.join('; ')+'.'}else{pe.hidden=true;pe.textContent=''}
     var cn=document.getElementById('now-cel'),cd=document.getElementById('now-cel-d');
     cn.classList.remove('tbd');
-    var inRange=day>='2026-12-09'&&day<='2026-12-13';
+    var inRange=day>='2026-12-09'&&day<='2026-12-14';
     if(cm.length){
       cn.textContent=cm.map(function(r){return r.dataset.name}).join(' e ');
       if(cm[0].dataset.name==='A definir')cn.classList.add('tbd');
