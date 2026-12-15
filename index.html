@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escala de Acompanhantes</title>
-<meta name="claude:search" content="Escala de acompanhantes organizada por dia e horário, com filtro por data e por pessoa: quem fica com a paciente na UTI e quem fica em casa com a bebê. Mostra quem está de plantão agora, avisa o que falta definir e traz as regras de visita da UTI. Página simples e acessível, pensada para consulta rápida no celular.">
+<meta name="claude:search" content="Escala de acompanhantes organizada por dia e horário, com filtro por data e por pessoa: quem fica com a paciente (na UTI e depois da alta, em casa) e, nos primeiros dias, quem fica em casa com a bebê. Mostra quem está de plantão agora, avisa o que falta definir e traz as regras de visita da UTI. Página simples e acessível, pensada para consulta rápida no celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -149,8 +149,8 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 <header class="wrap top">
   <p class="eyebrow">Cirurgia de Jadina Veras</p>
   <h1>Escala de acompanhantes</h1>
-  <p class="lead">Quem fica com a Jadina na UTI e com a Celine em casa. Escolha o dia ou procure uma pessoa.</p>
-  <p class="info">Cirurgia em 09/12. Alta ainda sem data. <a href="#regras">Regras de visita da UTI</a></p>
+  <p class="lead">Quem fica com a Jadina (na UTI e, depois da alta, em casa) e com a Celine. Escolha o dia ou procure uma pessoa.</p>
+  <p class="info">Cirurgia em 09/12. Alta a partir de quarta, 16/12. <a href="#regras">Regras de visita da UTI</a></p>
 </header>
 
 <main>
@@ -158,7 +158,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   <h2 id="agora-t">Agora</h2>
   <div class="agora">
     <div class="ag" aria-live="polite" aria-atomic="true">
-      <p class="who">Com a Jadina, na UTI</p>
+      <p class="who" id="who-jad">Com a Jadina, na UTI</p>
       <p class="nm" id="now-jad">Veja a escala abaixo</p>
       <p class="dt" id="now-jad-d"></p>
     </div>
@@ -199,7 +199,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 
 <section class="day" id="qua" data-day="2026-12-09" aria-labelledby="qua-t">
 <div class="wrap">
-  <div class="day-h"><h3 id="qua-t">Quarta-feira</h3><span class="date">09/12</span><span class="badge">Hoje</span></div>
+  <div class="day-h"><h3 id="qua-t">Quarta-feira<span class="sr"> 09/12</span></h3><span class="date">09/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
       <h4>Jadina <span>na UTI</span></h4>
@@ -237,7 +237,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 
 <section class="day" id="qui" data-day="2026-12-10" aria-labelledby="qui-t">
 <div class="wrap">
-  <div class="day-h"><h3 id="qui-t">Quinta-feira</h3><span class="date">10/12</span><span class="badge">Hoje</span></div>
+  <div class="day-h"><h3 id="qui-t">Quinta-feira<span class="sr"> 10/12</span></h3><span class="date">10/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
       <h4>Jadina <span>na UTI</span></h4>
@@ -275,7 +275,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 
 <section class="day" id="sex" data-day="2026-12-11" aria-labelledby="sex-t">
 <div class="wrap">
-  <div class="day-h"><h3 id="sex-t">Sexta-feira</h3><span class="date">11/12</span><span class="badge">Hoje</span></div>
+  <div class="day-h"><h3 id="sex-t">Sexta-feira<span class="sr"> 11/12</span></h3><span class="date">11/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
       <h4>Jadina <span>na UTI</span></h4>
@@ -313,7 +313,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 
 <section class="day" id="sab" data-day="2026-12-12" aria-labelledby="sab-t">
 <div class="wrap">
-  <div class="day-h"><h3 id="sab-t">Sábado</h3><span class="date">12/12</span><span class="badge">Hoje</span></div>
+  <div class="day-h"><h3 id="sab-t">Sábado<span class="sr"> 12/12</span></h3><span class="date">12/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
       <h4>Jadina <span>na UTI</span></h4>
@@ -356,7 +356,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 
 <section class="day" id="dom" data-day="2026-12-13" aria-labelledby="dom-t">
 <div class="wrap">
-  <div class="day-h"><h3 id="dom-t">Domingo</h3><span class="date">13/12</span><span class="badge">Hoje</span></div>
+  <div class="day-h"><h3 id="dom-t">Domingo<span class="sr"> 13/12</span></h3><span class="date">13/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
       <h4>Jadina <span>na UTI</span></h4>
@@ -394,7 +394,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 
 <section class="day" id="seg" data-day="2026-12-14" aria-labelledby="seg-t">
 <div class="wrap">
-  <div class="day-h"><h3 id="seg-t">Segunda-feira</h3><span class="date">14/12</span><span class="badge">Hoje</span></div>
+  <div class="day-h"><h3 id="seg-t">Segunda-feira<span class="sr"> 14/12</span></h3><span class="date">14/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
       <h4>Jadina <span>na UTI</span></h4>
@@ -437,7 +437,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 
 <section class="day" id="ter" data-day="2026-12-15" aria-labelledby="ter-t">
 <div class="wrap">
-  <div class="day-h"><h3 id="ter-t">Terça-feira</h3><span class="date">15/12</span><span class="badge">Hoje</span></div>
+  <div class="day-h"><h3 id="ter-t">Terça-feira<span class="sr"> 15/12</span></h3><span class="date">15/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
       <h4>Jadina <span>na UTI</span></h4>
@@ -470,6 +470,96 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
         <li class="row" data-cday="2026-12-15" data-per="n" data-name="Tiago e Samuel" data-people="Tiago|Samuel">
           <span class="time">Noite</span>
           <span class="name">Tiago <small>com Samuel</small></span>
+          <span class="tag">Agora</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="day" id="qua-16" data-day="2026-12-16" aria-labelledby="qua-16-t">
+<div class="wrap">
+  <div class="day-h"><h3 id="qua-16-t">Quarta-feira<span class="sr"> 16/12</span></h3><span class="date">16/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h4>Jadina <span>em casa</span></h4>
+      <ul class="list">
+        <li class="row" data-start="2026-12-16T08:00:00-03:00" data-end="2026-12-16T17:00:00-03:00" data-name="Jaqueline" data-people="Jaqueline">
+          <span class="time">08h às 17h</span>
+          <span class="name">Jaqueline</span>
+          <span class="tag">Agora</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="day" id="qui-17" data-day="2026-12-17" aria-labelledby="qui-17-t">
+<div class="wrap">
+  <div class="day-h"><h3 id="qui-17-t">Quinta-feira<span class="sr"> 17/12</span></h3><span class="date">17/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h4>Jadina <span>em casa</span></h4>
+      <ul class="list">
+        <li class="row" data-start="2026-12-17T08:00:00-03:00" data-end="2026-12-17T17:00:00-03:00" data-name="A definir" data-people="A definir">
+          <span class="time">08h às 17h</span>
+          <span class="name tbd">A definir</span>
+          <span class="tag">Agora</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="day" id="sex-18" data-day="2026-12-18" aria-labelledby="sex-18-t">
+<div class="wrap">
+  <div class="day-h"><h3 id="sex-18-t">Sexta-feira<span class="sr"> 18/12</span></h3><span class="date">18/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h4>Jadina <span>em casa</span></h4>
+      <ul class="list">
+        <li class="row" data-start="2026-12-18T08:00:00-03:00" data-end="2026-12-18T17:00:00-03:00" data-name="Thayanne" data-people="Thayanne">
+          <span class="time">08h às 17h</span>
+          <span class="name">Thayanne</span>
+          <span class="tag">Agora</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="day" id="sab-19" data-day="2026-12-19" aria-labelledby="sab-19-t">
+<div class="wrap">
+  <div class="day-h"><h3 id="sab-19-t">Sábado<span class="sr"> 19/12</span></h3><span class="date">19/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h4>Jadina <span>em casa</span></h4>
+      <ul class="list">
+        <li class="row" data-start="2026-12-19T08:00:00-03:00" data-end="2026-12-19T17:00:00-03:00" data-name="Gabi" data-people="Gabi">
+          <span class="time">08h às 17h</span>
+          <span class="name">Gabi</span>
+          <span class="tag">Agora</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="day" id="dom-20" data-day="2026-12-20" aria-labelledby="dom-20-t">
+<div class="wrap">
+  <div class="day-h"><h3 id="dom-20-t">Domingo<span class="sr"> 20/12</span></h3><span class="date">20/12</span><span class="badge">Hoje</span></div>
+  <div class="cols">
+    <div class="card">
+      <h4>Jadina <span>em casa</span></h4>
+      <ul class="list">
+        <li class="row" data-start="2026-12-20T08:00:00-03:00" data-end="2026-12-20T17:00:00-03:00" data-name="Jeane" data-people="Jeane">
+          <span class="time">08h às 17h</span>
+          <span class="name">Jeane</span>
           <span class="tag">Agora</span>
         </li>
       </ul>
@@ -522,7 +612,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
       </ul>
     </div>
   </div>
-  <p class="uti-src">Conforme a folha de regras entregue pela UTI.</p>
+  <p class="uti-src">Conforme a folha de regras entregue pela UTI. Valem enquanto a Jadina estiver internada, até a alta prevista para quarta, 16/12.</p>
 </section>
 </main>
 
@@ -552,6 +642,8 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   const jr = rows.filter(r => r.dataset.start);
   const cr = rows.filter(r => r.dataset.cday);
   const ys = days.map(s => s.dataset.day);
+  const cys = [...new Set(cr.map(r => r.dataset.cday))].sort();
+  const ALTA = new Date('2026-12-16T08:00:00-03:00');
   const chips = $('dias'), sel = $('pessoa'), stat = $('status'), limpar = $('limpar');
   const vazio = $('vazio'), vazioT = $('vazio-t'), verTodos = $('ver-todos');
 
@@ -626,6 +718,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
     for (const c of chips.querySelectorAll('.chip')) c.classList.toggle('is-today', c.dataset.day === t);
 
     // Jadina
+    set($('who-jad'), now < ALTA ? 'Com a Jadina, na UTI' : 'Com a Jadina, em casa');
     const act = jr.filter(r => new Date(r.dataset.start) <= now && now < new Date(r.dataset.end));
     for (const r of jr) { r.classList.toggle('is-now', act.includes(r)); r.classList.toggle('is-past', new Date(r.dataset.end) <= now); }
     const first = new Date(jr[0].dataset.start), last = new Date(jr[jr.length - 1].dataset.end);
@@ -661,8 +754,8 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
       c = cm.map(r => r.dataset.name).join(' e ');
       ctbd = cm.every(r => r.dataset.name === 'A definir');
       d = (cm[0].dataset.cstart ? cm[0].querySelector('.time').textContent.trim() : PER[per]) + ' de ' + wd(cday) + '.';
-    } else if (cday < ys[0]) { c = 'A escala começa na quarta'; d = 'Manhã de 09/12.'; }
-    else if (cday > ys[ys.length - 1]) { c = 'Sem turno cadastrado'; d = 'A escala ainda não tem os próximos dias.'; }
+    } else if (cday < cys[0]) { c = 'A escala começa na quarta'; d = 'Manhã de 09/12.'; }
+    else if (cday > cys[cys.length - 1]) { c = 'Sem acompanhante escalado'; d = 'A escala da Celine em casa foi até ' + dm(cys[cys.length - 1]) + '.'; }
     else { c = 'Ninguém neste horário'; d = PER[per] + ' de ' + wd(cday) + '.'; }
     set($('now-cel'), c); set($('now-cel-d'), d); $('now-cel').classList.toggle('tbd', ctbd);
 
