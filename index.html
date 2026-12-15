@@ -149,8 +149,8 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
 <header class="wrap top">
   <p class="eyebrow">Cirurgia de Jadina Veras</p>
   <h1>Escala de acompanhantes</h1>
-  <p class="lead">Quem fica com a Jadina (na UTI e, depois da alta, em casa) e com a Celine. Escolha o dia ou procure uma pessoa.</p>
-  <p class="info">Cirurgia em 09/12. Alta prevista para quarta, 16/12, possivelmente pela manhã. <a href="#regras">Regras de visita da UTI</a></p>
+  <p class="lead">Quem fica com a Jadina (na UTI, no leito e, depois da alta, em casa) e com a Celine. Escolha o dia ou procure uma pessoa.</p>
+  <p class="info">Cirurgia em 09/12. Vai para o leito em 15/12. Alta prevista para quarta, 16/12, possivelmente pela manhã. <a href="#regras">Regras de visita da UTI</a></p>
 </header>
 
 <main>
@@ -158,7 +158,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   <h2 id="agora-t">Agora</h2>
   <div class="agora">
     <div class="ag" aria-live="polite" aria-atomic="true">
-      <p class="who" id="who-jad">Com a Jadina, na UTI</p>
+      <p class="who" id="who-jad">Com a Jadina</p>
       <p class="nm" id="now-jad">Veja a escala abaixo</p>
       <p class="dt" id="now-jad-d"></p>
     </div>
@@ -440,16 +440,16 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   <div class="day-h"><h3 id="ter-t">Terça-feira<span class="sr"> 15/12</span></h3><span class="date">15/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
-      <h4>Jadina <span>na UTI</span></h4>
+      <h4>Jadina <span>UTI, depois leito</span></h4>
       <ul class="list">
         <li class="row" data-start="2026-12-15T08:00:00-03:00" data-end="2026-12-15T17:00:00-03:00" data-name="Tiago" data-people="Tiago">
           <span class="time">08h às 17h</span>
-          <span class="name">Tiago</span>
+          <span class="name">Tiago <small>Jadina vai para o leito hoje</small></span>
           <span class="tag">Agora</span>
         </li>
         <li class="row" data-start="2026-12-15T17:00:00-03:00" data-end="2026-12-16T08:00:00-03:00" data-name="Thayanne" data-people="Thayanne">
           <span class="time">Noite <small>até quarta</small></span>
-          <span class="name">Thayanne <small>Fica para dormir na UTI</small></span>
+          <span class="name">Thayanne <small>Fica para dormir no leito</small></span>
           <span class="tag">Agora</span>
         </li>
       </ul>
@@ -483,7 +483,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   <div class="day-h"><h3 id="qua-16-t">Quarta-feira<span class="sr"> 16/12</span></h3><span class="date">16/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
-      <h4>Jadina <span>UTI até a alta, depois em casa</span></h4>
+      <h4>Jadina <span>Leito até a alta, depois em casa</span></h4>
       <ul class="list">
         <li class="row" data-start="2026-12-16T08:00:00-03:00" data-end="2026-12-16T17:00:00-03:00" data-name="Jaqueline" data-people="Jaqueline">
           <span class="time">08h às 17h</span>
@@ -612,7 +612,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
       </ul>
     </div>
   </div>
-  <p class="uti-src">Conforme a folha de regras entregue pela UTI. Valem enquanto a Jadina estiver internada, até a alta, prevista para quarta, 16/12, possivelmente pela manhã.</p>
+  <p class="uti-src">Conforme a folha de regras entregue pela UTI. Valem enquanto a Jadina estiver na UTI, até ela ir para o leito, em 15/12.</p>
 </section>
 </main>
 
@@ -643,7 +643,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   const cr = rows.filter(r => r.dataset.cday);
   const ys = days.map(s => s.dataset.day);
   const cys = [...new Set(cr.map(r => r.dataset.cday))].sort();
-  const ALTA = new Date('2026-12-16T08:00:00-03:00'), ALTA_FIM = new Date('2026-12-16T12:00:00-03:00');
+  const LEITO_DIA = new Date('2026-12-15T08:00:00-03:00'), LEITO = new Date('2026-12-15T17:00:00-03:00'), ALTA_FIM = new Date('2026-12-16T12:00:00-03:00');
   const chips = $('dias'), sel = $('pessoa'), stat = $('status'), limpar = $('limpar');
   const vazio = $('vazio'), vazioT = $('vazio-t'), verTodos = $('ver-todos');
 
@@ -718,7 +718,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
     for (const c of chips.querySelectorAll('.chip')) c.classList.toggle('is-today', c.dataset.day === t);
 
     // Jadina
-    set($('who-jad'), now < ALTA ? 'Com a Jadina, na UTI' : now < ALTA_FIM ? 'Com a Jadina, até a alta' : 'Com a Jadina, em casa');
+    set($('who-jad'), now < LEITO_DIA ? 'Com a Jadina, na UTI' : now < LEITO ? 'Com a Jadina, vai para o leito hoje' : now < ALTA_FIM ? 'Com a Jadina, no leito' : 'Com a Jadina, em casa');
     const act = jr.filter(r => new Date(r.dataset.start) <= now && now < new Date(r.dataset.end));
     for (const r of jr) { r.classList.toggle('is-now', act.includes(r)); r.classList.toggle('is-past', new Date(r.dataset.end) <= now); }
     const first = new Date(jr[0].dataset.start), last = new Date(jr[jr.length - 1].dataset.end);
