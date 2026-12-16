@@ -150,7 +150,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   <p class="eyebrow">Cirurgia de Jadina Veras</p>
   <h1>Escala de acompanhantes</h1>
   <p class="lead">Quem fica com a Jadina (na UTI, no leito e, depois da alta, em casa) e com a Celine. Escolha o dia ou procure uma pessoa.</p>
-  <p class="info">Cirurgia em 09/12. Vai para o leito em 15/12. Alta prevista para quarta, 16/12, possivelmente pela manhã. <a href="#regras">Regras de visita da UTI</a></p>
+  <p class="info">Cirurgia em 09/12. Vai para o leito em 15/12. Alta possivelmente na tarde de quarta, 16/12, ou na manhã de quinta, 17/12. <a href="#regras">Regras de visita da UTI</a></p>
 </header>
 
 <main>
@@ -487,12 +487,12 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
       <ul class="list">
         <li class="row" data-start="2026-12-16T08:00:00-03:00" data-end="2026-12-16T12:00:00-03:00" data-name="Tiago" data-people="Tiago">
           <span class="time">Manhã <small>08h às 12h</small></span>
-          <span class="name">Tiago <small>Alta possivelmente pela manhã</small></span>
+          <span class="name">Tiago</span>
           <span class="tag">Agora</span>
         </li>
         <li class="row" data-start="2026-12-16T12:00:00-03:00" data-end="2026-12-16T17:00:00-03:00" data-name="A definir" data-people="A definir">
           <span class="time">Tarde <small>12h às 17h</small></span>
-          <span class="name tbd">A definir</span>
+          <span class="name tbd">A definir <small>Alta possivelmente nesta tarde</small></span>
           <span class="tag">Agora</span>
         </li>
         <li class="row" data-start="2026-12-16T17:00:00-03:00" data-end="2026-12-17T08:00:00-03:00" data-name="Jeane" data-people="Jeane">
@@ -531,11 +531,11 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   <div class="day-h"><h3 id="qui-17-t">Quinta-feira<span class="sr"> 17/12</span></h3><span class="date">17/12</span><span class="badge">Hoje</span></div>
   <div class="cols">
     <div class="card">
-      <h4>Jadina <span>em casa</span></h4>
+      <h4>Jadina <span>Leito até a alta, depois em casa</span></h4>
       <ul class="list">
         <li class="row" data-start="2026-12-17T08:00:00-03:00" data-end="2026-12-17T12:00:00-03:00" data-name="Tiago" data-people="Tiago">
           <span class="time">Manhã <small>08h às 12h</small></span>
-          <span class="name">Tiago</span>
+          <span class="name">Tiago <small>Alta possivelmente pela manhã</small></span>
           <span class="tag">Agora</span>
         </li>
         <li class="row" data-start="2026-12-17T12:00:00-03:00" data-end="2026-12-17T17:00:00-03:00" data-name="A definir" data-people="A definir">
@@ -678,7 +678,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
   const cr = rows.filter(r => r.dataset.cday);
   const ys = days.map(s => s.dataset.day);
   const cys = [...new Set(cr.map(r => r.dataset.cday))].sort();
-  const LEITO_DIA = new Date('2026-12-15T08:00:00-03:00'), LEITO = new Date('2026-12-15T17:00:00-03:00'), ALTA_FIM = new Date('2026-12-16T12:00:00-03:00');
+  const LEITO_DIA = new Date('2026-12-15T08:00:00-03:00'), LEITO = new Date('2026-12-15T17:00:00-03:00'), ALTA_FIM = new Date('2026-12-17T12:00:00-03:00');
   const chips = $('dias'), sel = $('pessoa'), stat = $('status'), limpar = $('limpar');
   const vazio = $('vazio'), vazioT = $('vazio-t'), verTodos = $('ver-todos');
 
@@ -753,7 +753,7 @@ footer.wrap{padding-top:32px;padding-bottom:48px;color:var(--muted)}
     for (const c of chips.querySelectorAll('.chip')) c.classList.toggle('is-today', c.dataset.day === t);
 
     // Jadina
-    set($('who-jad'), now < LEITO_DIA ? 'Com a Jadina, na UTI' : now < LEITO ? 'Com a Jadina, vai para o leito hoje' : now < ALTA_FIM ? 'Com a Jadina, no leito' : 'Com a Jadina, em casa');
+    set($('who-jad'), now < LEITO_DIA ? 'Com a Jadina, na UTI' : now < LEITO ? 'Com a Jadina, vai para o leito hoje' : now < ALTA_FIM ? 'Com a Jadina, no leito até a alta' : 'Com a Jadina, em casa');
     const act = jr.filter(r => new Date(r.dataset.start) <= now && now < new Date(r.dataset.end));
     for (const r of jr) { r.classList.toggle('is-now', act.includes(r)); r.classList.toggle('is-past', new Date(r.dataset.end) <= now); }
     const first = new Date(jr[0].dataset.start), last = new Date(jr[jr.length - 1].dataset.end);
